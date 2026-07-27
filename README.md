@@ -9,8 +9,11 @@ This repo is an npm workspaces monorepo.
 ```
 apps/
   web/          Interactive planning demo (static HTML + Three.js scene)
-    assets/     Destination hero images for cards / 3D scene
+    assets/     Destination heroes, optional -pano skyboxes, vendor category images
+    js/         Vendor drawer 3D preview + static visual loader
   cms/          Payload CMS schema + Local API server (package templates, marketplace)
+docs/
+  HIGGSFIELD-MCP.md   How to generate vendor / panorama assets via Higgsfield MCP
 ```
 
 | App | Package | Role |
@@ -64,3 +67,4 @@ npm run seed -w @marrymap/cms
 - **Vendors:** sample marketplace listings from `sampleData` (active/published only) appear on the plan Vendors tab alongside the current package
 - **Past plans:** browser-local history only (no account login in the demo)
 - **Payments:** confirmed bookings create `event_debt`; couples pay via Stripe Connect marketplace flow
+- **Higgsfield visuals:** plan vendor rows and drawers load static images from `apps/web/assets/vendors/{seed}/{category}.{webp|jpg|png}` (with a procedural fallback). The 3D scene immerses guests in the destination hero (mirror-tiled sky + feathered ceremony backdrop) and prefers `apps/web/assets/weddings/{seed}-pano.jpg` when present. See [docs/HIGGSFIELD-MCP.md](docs/HIGGSFIELD-MCP.md).
